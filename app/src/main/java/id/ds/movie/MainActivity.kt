@@ -18,6 +18,9 @@ class MainActivity : Activity() {
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
+        // The user-provided IP address is HTTP-only; allow cleartext for that destination.
+        web.settings.javaScriptCanOpenWindowsAutomatically = false
+        web.settings.setSupportMultipleWindows(false)
         web.settings.mediaPlaybackRequiresUserGesture = false
         web.settings.allowFileAccess = true
         web.webChromeClient = WebChromeClient()
