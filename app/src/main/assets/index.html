@@ -27,7 +27,7 @@ const movies=[
 {id:2,title:'Sintel',year:2010,genre:'Fantasi',desc:'Petualangan fantasi penuh emosi dari Blender Open Movie Project.',poster:'https://durian.blender.org/wp-content/uploads/2010/05/sintel_poster.jpg',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',license:'Creative Commons Attribution 3.0 (CC BY 3.0). Karya Blender Foundation.'},
 {id:3,title:'Tears of Steel',year:2012,genre:'Sci-Fi',desc:'Film pendek fiksi ilmiah produksi Blender Foundation dengan nuansa futuristik.',poster:'https://mango.blender.org/wp-content/uploads/2013/05/01_thom_celia_bridge.jpg',src:'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',license:'Creative Commons Attribution 3.0 (CC BY 3.0). Karya Blender Foundation.'}
 ];
-let favorites=JSON.parse(localStorage.getItem('dsFav')||'[]'),history=JSON.parse(localStorage.getItem('dsHistory')||'[]');
+let favorites=JSON.parse(localStorage.getItem('dsFav')||'[]'),watchHistory=JSON.parse(localStorage.getItem('dsHistory')||'[]');
 const $=id=>document.getElementById(id);
 function card(m){const b=document.createElement('div');b.className='movie';b.tabIndex=0;b.setAttribute('role','button');b.innerHTML='<img loading="lazy" src="'+m.poster+'" alt=""><div class="movieInfo"><strong>'+m.title+'</strong><small>'+m.year+'　•　'+m.genre+'</small></div>';b.onclick=()=>showDetail(m.id);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetail(m.id)}};return b}
 function draw(list,target='catalog'){const el=$(target);el.innerHTML='';list.forEach(m=>el.appendChild(card(m)));if(!list.length)el.innerHTML='<p class="empty">Belum ada film di bagian ini.</p>'}
@@ -35,13 +35,13 @@ function drawGenres(){const gs=['Action','Petualangan','Komedi','Drama','Horor',
 function hidePages(){['homeView','detail','player','listing'].forEach(x=>$(x).style.display='none')}
 function goHome(){ $('video').pause();hidePages();$('homeView').style.display='block';$('search').value='';draw(movies);draw(movies,'allMovies');window.scrollTo(0,0)}
 function showDetail(id){const m=movies.find(x=>x.id===id);hidePages();const d=$('detail');d.style.display='block';d.innerHTML='<button class="back" onclick="goHome()">← Kembali</button><div class="detailLayout"><img src="'+m.poster+'"><div><div class="eyebrow">DS MOVIE ORIGINAL COLLECTION</div><h1>'+m.title+'</h1><p>'+m.year+'　•　'+m.genre+'</p><p>'+m.desc+'</p><p class="empty">Lisensi: '+m.license+'</p><button class="primary" onclick="playMovie('+id+')">▶ Putar Sekarang</button> <button onclick="toggleFav('+id+')">♡ Favorit</button></div></div>';window.scrollTo(0,0)}
-function playMovie(id){const m=movies.find(x=>x.id===id);history=[id,...history.filter(x=>x!==id)].slice(0,20);localStorage.setItem('dsHistory',JSON.stringify(history));hidePages();$('player').style.display='block';$('playerTitle').textContent=m.title;$('licenseNote').textContent='Lisensi: '+m.license;$('video').src=m.src;$('video').play().catch(()=>{});window.scrollTo(0,0)}
+function playMovie(id){const m=movies.find(x=>x.id===id);watchHistory=[id,...watchHistory.filter(x=>x!==id)].slice(0,20);localStorage.setItem('dsHistory',JSON.stringify(watchHistory));hidePages();$('player').style.display='block';$('playerTitle').textContent=m.title;$('licenseNote').textContent='Lisensi: '+m.license;$('video').src=m.src;$('video').play().catch(()=>{});window.scrollTo(0,0)}
 function listing(title,list){hidePages();$('listing').style.display='block';$('listingTitle').textContent=title;draw(list,'listingMovies')}
 function searchMovies(q){const s=q.toLowerCase();const list=movies.filter(m=>(m.title+' '+m.genre+' '+m.year).toLowerCase().includes(s));listing(q?'Hasil pencarian: '+q:'Semua Film',list)}
 function showGenres(){listing('Kategori Film',movies)}
 function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('dsFav',JSON.stringify(favorites));}
 function showFavorites(){listing('Film Favorit',movies.filter(m=>favorites.includes(m.id)))}
-function showHistory(){listing('Terakhir Ditonton',history.map(id=>movies.find(m=>m.id===id)).filter(Boolean))}
+function showHistory(){listing('Terakhir Ditonton',watchHistory.map(id=>movies.find(m=>m.id===id)).filter(Boolean))}
 function focusSearch(){$('search').focus()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){if($('player').style.display==='block'||$('detail').style.display==='block'||$('listing').style.display==='block'){e.preventDefault();goHome()}}});
 draw(movies);draw(movies,'allMovies');drawGenres();setTimeout(()=>$('splash').remove(),3000);
