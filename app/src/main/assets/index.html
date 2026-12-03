@@ -43,7 +43,7 @@ function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==
 function showFavorites(){listing('Film Favorit',movies.filter(m=>favorites.includes(m.id)))}
 function showHistory(){listing('Terakhir Ditonton',watchHistory.map(id=>movies.find(m=>m.id===id)).filter(Boolean))}
 function focusSearch(){$('search').focus()}
-function openInside(e,url){e.preventDefault();hidePages();$('listing').style.display='block';$('listingTitle').textContent=url.includes('youtube')?'YouTube Film':'LK21';$('listingMovies').innerHTML='<iframe title="DS MOVIE browser" src="'+url+'" style="width:100%;height:75vh;border:0;border-radius:14px;background:#080817" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';window.scrollTo(0,0)}
+function openInside(e,url){e.preventDefault();window.location.href=url}
 document.querySelectorAll('.quickLinks a, .heroContent a').forEach(a=>a.addEventListener('click',e=>openInside(e,a.href)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Backspace'){if($('player').style.display==='block'||$('detail').style.display==='block'||$('listing').style.display==='block'){e.preventDefault();goHome()}}});
 draw(movies);draw(movies,'allMovies');drawGenres();drawCountries();setTimeout(()=>$('splash').remove(),3000);
