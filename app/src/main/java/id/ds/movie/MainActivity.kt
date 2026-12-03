@@ -1,6 +1,8 @@
 package id.ds.movie
 
 import android.app.Activity
+import android.content.Intent
+import android.webkit.WebResourceRequest
 import android.os.Bundle
 import android.webkit.WebChromeClient
 import android.webkit.WebView
@@ -19,7 +21,16 @@ class MainActivity : Activity() {
         web.settings.mediaPlaybackRequiresUserGesture = false
         web.settings.allowFileAccess = true
         web.webChromeClient = WebChromeClient()
-        web.webViewClient = WebViewClient()
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
+                val url = request?.url ?: return false
+                if (url.scheme == "https" || url.scheme == "http") {
+                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                    return true
+                }
+                return false
+            }
+        }
         web.isFocusable = true
         web.isFocusableInTouchMode = true
         setContentView(web)
