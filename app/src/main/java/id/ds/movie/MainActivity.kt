@@ -24,6 +24,12 @@ class MainActivity : Activity() {
         web.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val url = request?.url ?: return false
+                val host = url.host.orEmpty().lowercase()
+                val isYouTube = host == "youtube.com" || host.endsWith(".youtube.com") ||
+                    host == "youtu.be" || host.endsWith(".youtu.be")
+                if (isYouTube) {
+                    return false
+                }
                 if (url.scheme == "https" || url.scheme == "http") {
                     startActivity(Intent(Intent.ACTION_VIEW, url))
                     return true
